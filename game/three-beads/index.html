@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>3 Beads Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <header class="header">
+      <h1>3 Beads</h1>
+      <p class="subtitle">အဆက်သုံးခုတန်း ဗျူဟာဘုတ်ဂိမ်း</p>
+    </header>
+
+    <section class="toolbar">
+      <div class="group">
+        <label>
+          Mode
+          <select id="mode-select">
+            <option value="pvp">2 Players</option>
+            <option value="bot">vs Bot (P2)</option>
+          </select>
+        </label>
+
+        <label class="color-picker">
+          P1 Color
+          <input type="color" id="p1-color" value="#ef4444">
+        </label>
+
+        <label class="color-picker">
+          P2 Color
+          <input type="color" id="p2-color" value="#1e293b">
+        </label>
+      </div>
+
+      <div class="group">
+        <label class="upload-btn">
+          P1 ပုံ
+          <input type="file" id="p1-img-input" accept="image/*" hidden>
+        </label>
+
+        <label class="upload-btn">
+          P2 ပုံ
+          <input type="file" id="p2-img-input" accept="image/*" hidden>
+        </label>
+
+        <button id="clear-img-btn" type="button">Color ပြန်သုံး</button>
+        <button id="restart-btn" type="button">ပြန်စမည်</button>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <span id="turn-dot" class="turn-dot"></span>
+      <p id="status">အလှည့်: Player 1</p>
+    </div>
+
+    <div id="board-wrap">
+      <svg id="board-lines" viewBox="0 0 320 320">
+        <rect x="40" y="40" width="240" height="240" rx="14" class="board-frame" />
+        <line x1="160" y1="40" x2="160" y2="280" class="board-line" />
+        <line x1="40" y1="160" x2="280" y2="160" class="board-line" />
+        <line x1="40" y1="40" x2="280" y2="280" class="board-line" />
+        <line x1="280" y1="40" x2="40" y2="280" class="board-line" />
+        <line id="win-line" x1="0" y1="0" x2="0" y2="0" />
+      </svg>
+      <div id="nodes"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

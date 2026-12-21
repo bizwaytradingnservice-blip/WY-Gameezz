@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mini Game Hub</title>
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <main class="hub">
+    <header class="hub-header">
+      <h1>Mini Game Hub</h1>
+      <p>Page တစ်ခုတည်းကနေ ဂိမ်းတွေကို ရွေးချယ်ဆော့ပါ</p>
+    </header>
+
+    <section class="grid">
+        <button class="game-card" type="button" data-game="./game/three-beads/index.html" data-title="Game 1 — 3 Beads">
+            <span class="thumb" style="--thumb: url('1.jpg');"></span>
+            <span class="title">Dot&Dot</span>
+        </button>
+
+        <button class="game-card" type="button" data-game="./game/memo-card/index.html" data-title="Game 2 — Memo Card">
+            <span class="thumb" style="--thumb: url('2.jpg');"></span>
+            <span class="title">Memo Card</span>
+        </button>
+
+        <button class="game-card" type="button" data-game="./game/stickman/index.html" data-title="Game 3 — Stickman Parkour">
+            <span class="thumb" style="--thumb: url('3.jpg');"></span>
+            <span class="title">သေစမ်းဟ !</span>
+        </button>      
+    </section>
+  </main>
+
+  <div id="playerModal" class="player-modal" hidden>
+    <div class="player-bar">
+      <button id="backBtn" type="button">← Lobby</button>
+      <span id="playerTitle">Game</span>
+      <button id="reloadGameBtn" type="button">↻</button>
+    </div>
+    <iframe id="gameFrame" title="Active Game" allow="fullscreen"></iframe>
+  </div>
+
+  <script src="hub.js"></script>
+</body>
+</html>
